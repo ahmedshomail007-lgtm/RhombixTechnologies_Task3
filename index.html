@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Book Library | Rhombix Tasks</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-decor">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-book-bookmark brand-icon"></i>
+                <h2>BIBLIO<span>TECH</span></h2>
+            </div>
+
+            <div class="stats-panel">
+                <div class="stat-card">
+                    <span class="stat-num" id="total-books-count">0</span>
+                    <span class="stat-label">Total Books</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-num" id="borrowed-books-count">0</span>
+                    <span class="stat-label">Borrowed</span>
+                </div>
+            </div>
+
+            <div class="form-container">
+                <h3><i class="fa-solid fa-plus-circle"></i> Add New Book</h3>
+                <form id="book-form">
+                    <div class="input-group">
+                        <label for="book-title">Book Title</label>
+                        <input type="text" id="book-title" required placeholder="e.g., The Midnight Library">
+                    </div>
+                    <div class="input-group">
+                        <label for="book-author">Author</label>
+                        <input type="text" id="book-author" required placeholder="e.g., Matt Haig">
+                    </div>
+                    <div class="input-group">
+                        <label for="book-category">Category</label>
+                        <select id="book-category" required>
+                            <option value="" disabled selected>Select category</option>
+                            <option value="Fiction">Fiction</option>
+                            <option value="Sci-Fi & Fantasy">Sci-Fi & Fantasy</option>
+                            <option value="Biography">Biography</option>
+                            <option value="Self-Help">Self-Help</option>
+                            <option value="Technology">Technology</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary">Add to Library</button>
+                </form>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="controls-header">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="search-input" placeholder="Search by title or author...">
+                </div>
+                <div class="filter-box">
+                    <i class="fa-solid fa-filter filter-icon"></i>
+                    <select id="filter-category">
+                        <option value="All">All Categories</option>
+                        <option value="Fiction">Fiction</option>
+                        <option value="Sci-Fi & Fantasy">Sci-Fi & Fantasy</option>
+                        <option value="Biography">Biography</option>
+                        <option value="Self-Help">Self-Help</option>
+                        <option value="Technology">Technology</option>
+                    </select>
+                </div>
+            </header>
+
+            <section class="shelf-section">
+                <div class="section-title">
+                    <h2>Your Collection</h2>
+                    <span class="badge" id="collection-badge">0 Books</span>
+                </div>
+                <div class="book-grid" id="book-grid">
+                    </div>
+                <div class="empty-state hidden" id="empty-state">
+                    <i class="fa-solid fa-box-open"></i>
+                    <p>No books found matching your criteria.</p>
+                </div>
+            </section>
+
+            <section class="history-section">
+                <div class="section-title">
+                    <h2><i class="fa-solid fa-clock-rotate-left"></i> Recent Borrowing Activity</h2>
+                </div>
+                <div class="history-card">
+                    <ul class="history-list" id="history-list">
+                        </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
